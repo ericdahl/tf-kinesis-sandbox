@@ -4,10 +4,10 @@ resource "aws_kinesis_stream_consumer" "lambda_consumer_fan_out" {
 }
 
 resource "aws_lambda_function" "consumer_fan_out" {
-  function_name = "consumer_fan_out"
-  handler       = "main.handler"
-  role          = aws_iam_role.lambda_consumer.arn
-  runtime       = "python3.8"
+  function_name    = "consumer_fan_out"
+  handler          = "main.handler"
+  role             = aws_iam_role.lambda_consumer.arn
+  runtime          = "python3.8"
   filename         = data.archive_file.lambda_consumer.output_path
   source_code_hash = filebase64sha256(data.archive_file.lambda_consumer.output_path)
 }
