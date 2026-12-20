@@ -9,7 +9,7 @@ resource "aws_lambda_function" "producer" {
   function_name = "producer-${each.value}"
   handler       = "main.handler"
   role          = aws_iam_role.lambda_producer.arn
-  runtime       = "python3.8"
+  runtime       = "python3.13"
 
   environment {
     variables = {
